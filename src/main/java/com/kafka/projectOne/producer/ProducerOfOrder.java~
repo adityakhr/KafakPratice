@@ -1,0 +1,44 @@
+package com.kafka.projectOne.producer;
+
+import com.kafka.projectOne.dto.Orders;
+import lombok.RequiredArgsConstructor;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+
+@Service
+@RequiredArgsConstructor
+public class ProducerOfOrder {
+
+    private final KafkaTemplate<String, String> kafkaTemplate;
+
+    public void sendOrderEvent(Orders event) {
+
+        kafkaTemplate.send("order-events", event.getOrderId(), event.toString());
+
+    }
+
+    class Solution {
+        public ArrayList<String> ratInMaze(int[][] maze) {
+            int left = 0, right = 0, up = 0, down = 0;
+            HashSet<String> paths = new HashSet<>();
+
+            collectTheValidPaths(left, right, up, down, "", paths, maze);
+
+            System.out.println(paths);
+        }
+
+        private void collectTheValidPaths(int left, int right, int up, int down, String validPath, HashSet<String> paths, int[][] maze){
+            if(left < 0  || right > maze[0].length-1 || up < 0 || down > maze.length-1 ) return;
+
+            collectTheValidPaths(left-1, right, up, down, validPath+"L", paths, maze);
+            collectTheValidPaths(left, right+1, up, down, validPath+"R", paths, maze);
+            collectTheValidPaths(left, right, up-1, down, validPath+"U", paths, maze);
+            collectTheValidPaths(left, right, up, down+1, validPath+"D", paths, maze);
+
+            paths.add(validPath);
+        }
+    }
+}
